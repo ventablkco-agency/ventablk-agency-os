@@ -5,10 +5,11 @@ This repository documents the repeatable processes and reusable standards for `v
 ## Start here
 
 1. **[Progress tracker](PROGRESS.md)** — current status, approvals, blockers, and exact next step.
-2. **[Agency OS audit](AGENCY_OS_AUDIT.md)** — gaps and prioritized remediation plan.
-3. **[Checklist index](CHECKLIST.md)** — find the right document for each project stage.
-4. **[Client lifecycle](CLIENT_LIFECYCLE.md)** — end-to-end workflow.
-5. **[Decision log](DECISIONS.md)** — durable agency decisions and rationale.
+2. **[WP5–WP8 readiness audit](docs/WP5-WP8_READINESS_AUDIT.md)** — evidence-based status of automation, starter, CI/CD, and documentation work.
+3. **[Agency OS audit](AGENCY_OS_AUDIT.md)** — gaps and prioritized remediation plan.
+4. **[Checklist index](CHECKLIST.md)** — find the right document for each project stage.
+5. **[Client lifecycle](CLIENT_LIFECYCLE.md)** — end-to-end workflow.
+6. **[Decision log](DECISIONS.md)** — durable agency decisions and rationale.
 
 ## Reusable component library
 
