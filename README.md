@@ -23,6 +23,18 @@ This repository documents the repeatable processes and reusable standards for `v
 - [Agency website quality gate](AGENCY_WEBSITE_QUALITY_GATE.md) — pre-build, visual QA, evidence, preview and release gates.
 - [Vendored upstream skills](vendor/juliobsz-skills/README.md) — upstream provenance, pinned snapshot and MIT license.
 
+## AI agent system and discoverable skills
+
+- [Agent system guide](docs/AGENT_SYSTEM.md) — agency/project/task context layers and compatibility.
+- [Discoverable skills catalogue](.agents/skills/README.md) — task-focused skills and triggers in the current `.agents/skills/` convention.
+- [SEO, AEO and GEO playbook](docs/SEO_AEO_GEO_PLAYBOOK.md) — evidence-led search strategy, local entity work and measurement.
+- [Technology decision matrix](docs/TECH_STACK_DECISION_MATRIX.md) — Astro-first defaults and when to choose another stack.
+- [Client project bootstrap](docs/CLIENT_PROJECT_BOOTSTRAP.md) — consistent setup without copying every agency file.
+- [UI craft standard](docs/AI_UI_ANTI_PATTERN_AND_CRAFT.md) — brand-specific art direction and anti-generic review.
+- [Quality and release gates](docs/QUALITY_AND_RELEASE_GATES.md) — evidence required before review and launch.
+
+**Important compatibility note:** Codex and ChatGPT Work can use repository instructions/skills in supported workflows. Ordinary ChatGPT chat does not automatically ingest every file from a GitHub URL; provide the relevant `AGENTS.md`, `SKILL.md` and project files or use a connected repository workflow.
+
 ## Core website standards
 
 - [Design specification](design.md)
