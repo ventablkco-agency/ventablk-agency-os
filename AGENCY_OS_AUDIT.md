@@ -93,3 +93,17 @@ The MIT-licensed `juliobsz/skills` repository was reviewed and vendored at `vend
 The agent system is layered across concise root guidance, discoverable skills, per-client project instructions and design specs, and deterministic quality scripts. See `docs/AGENT_SYSTEM.md`, `docs/SEO_AEO_GEO_PLAYBOOK.md`, `docs/TECH_STACK_DECISION_MATRIX.md`, `docs/CLIENT_PROJECT_BOOTSTRAP.md`, `docs/AI_UI_ANTI_PATTERN_AND_CRAFT.md`, and `docs/QUALITY_AND_RELEASE_GATES.md`.
 
 Skill discovery compatibility: the existing `skills/` tree is retained. Current Codex-style repository skill discovery uses `.agents/skills/`; the next update adds that directory without breaking legacy references.
+
+---
+
+## 2026-12-04 reassessment — WP5–WP8
+
+A new evidence-based readiness review is recorded in [docs/WP5-WP8_READINESS_AUDIT.md](docs/WP5-WP8_READINESS_AUDIT.md), and the progress tracker has been refreshed.
+
+- **WP5 — Partial:** vendored Awwwards/Jury scripts and specialist skills exist. Runtime execution, agency-owned SEO checks and CI integration remain unverified.
+- **WP6 — Deferred / not ready:** no Astro starter exists. This is consistent with the owner's earlier explicit decision to skip the starter; do not create it without renewed approval.
+- **WP7 — Not ready:** deployment guidance exists, but no GitHub Actions workflow or verified deployment automation was found.
+- **WP8 — Partial:** documentation and a 12-skill discoverable catalogue exist. Compatibility matrix, doc/skill validation and clean-agent smoke test remain outstanding.
+- **WP4 — Explicitly excluded:** no component audit was performed in this reassessment.
+
+This reassessment is based on repository contents and file paths. It did not execute scripts, run CI, deploy a site, or perform penetration testing.
