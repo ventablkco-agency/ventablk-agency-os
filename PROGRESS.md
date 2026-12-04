@@ -1,75 +1,60 @@
 # VentaBlk Co. — Progress Tracker
 
-Last updated: 2026-10-28
+Last updated: 2026-12-04
 
 ## Current goal
-
-Build a reliable, documented operating system for VentaBlk Co.'s hospital website agency, covering the complete client lifecycle from first contact through delivery, maintenance, renewal, and offboarding.
+Complete a reliable, evidence-backed agency operating system for Ventablk website delivery. This is a repository readiness programme; individual client websites remain separate projects.
 
 ## Verified repository state
+- Repository: ventablkco-agency/ventablk-agency-os
+- Default branch: main
+- Repository visibility: public. Keep only reusable blank templates, public-safe skills and general standards here.
+- The repository contains the approved client lifecycle, website design/technical standards, project blueprint, component registry, vendored Awwwards/Jury skills and supporting quality gates.
+- A new discoverable skills catalogue exists at .agents/skills/ with 12 focused skills. Existing skills/ remains for backward compatibility.
+- Agency-level AGENTS.md and supporting agent/SEO/stack/bootstrap/release playbooks have been added.
+- The Ananthreddy Hospital client repository is separate and has a project fact ledger; banner transcription is explicitly not production-verified.
 
-- Repository: `ventablkco-agency/ventablk-agency-os`
-- Default branch: `main`
-- GitHub integration has all-repository selection enabled for the account.
-- Direct write access was verified through successful commits.
-- `CLIENT_LIFECYCLE.md` has been committed, fetched, and explicitly approved by the agency owner as the working process.
-- Agency logo was provided in the conversation but is not yet committed as a repository asset.
-- Repository visibility was verified as **public** on 2026-10-15. Do not add real client-specific or commercially sensitive information while it remains public.
+## Completed / committed
+- [x] Client lifecycle, onboarding, proposal, approval, maintenance, billing and handover documentation.
+- [x] Agency design specification and website technical standard.
+- [x] Website project blueprint and default architecture decision document (approval status remains as recorded in the decision file).
+- [x] Component inventory and React usage documentation. Component audit WP4 is explicitly excluded from the current work.
+- [x] Vendored MIT-licensed Awwwards/Jury skills and integration contract.
+- [x] Agency quality gate and documented responsive, accessibility, SEO, performance and release expectations.
+- [x] Agent system documentation and discoverable skill catalogue (12 focused skills).
+- [x] SEO/AEO/GEO playbook, technology decision matrix, client bootstrap and UI craft standards.
+- [x] WP5–WP8 readiness audit recorded in docs/WP5-WP8_READINESS_AUDIT.md.
+- [x] Ananthreddy Hospital project foundation updated with banner-derived facts and explicit verification statuses.
 
-## Completed
+## WP5–WP8 current readiness
 
-- [x] Rebuilt the Ventablk Figma proposal master as five reusable slides with alternating black/light themes, bold typography, and client-logo placeholders; verified the slide layouts visually.
-- [x] Rebuilt the core document layout workspace (quotation, two-page service agreement, invoice, and welcome email) with alternating document themes and client-logo placeholders.
-- [x] Added `FIGMA_DOCUMENT_TEMPLATE_LIBRARY.md` as the canonical source of Figma links, approved logo source, theme rules, and the required workflow for future client documents; linked it from README and CHECKLIST.
+| Work package | Status | Verified position |
+|---|---|---|
+| WP5 — automated quality/SEO validation | Partial | Vendored Awwwards/Jury scripts exist; local runtime execution, agency-owned SEO checks and CI integration are not verified |
+| WP6 — reusable website starter/templates | Deferred / not ready | No Astro starter scaffold; prior owner decision explicitly skipped the starter. Do not create unless reopened |
+| WP7 — CI/CD and deployment | Not ready | Deployment policy documented; no GitHub Actions workflow or verified deployment automation found |
+| WP8 — documentation/compatibility/regression | Partial | Extensive docs and skill catalogue exist; compatibility matrix, doc/skill validators and clean-agent smoke test remain |
 
-- [x] Confirmed repository access and committed `README.md`.
-- [x] Added this progress tracker as the persistent session handoff.
-- [x] Created and verified `CLIENT_LIFECYCLE.md`; owner approved it as the working process.
-- [x] Created and received approval for `design.md` as the canonical design specification for hospital websites.
-- [x] Created `WEBSITE_TECHNICAL_STANDARD.md` and received approval as the agency-wide production baseline.
-- [x] Added `CLIENT_INFORMATION_TEMPLATE.md` as a reusable blank client/project record.
-- [x] Created and received approval for `WEBSITE_PROJECT_BLUEPRINT.md`.
-- [x] Created `DEFAULT_WEBSITE_ARCHITECTURE.md`; owner approval is still pending.
-- [x] Created `DECISIONS.md` for durable agency-wide decisions.
-- [x] Added billing, maintenance, invoice specification, invoice HTML, and placeholder PDF template. These remain templates and are not ready to issue as real invoices.
-- [x] Added `WEBSITE_REFERENCE_LIBRARY.md` for owner-supplied optimization repositories and component/animation references.
-- [x] Reviewed and vendored the MIT-licensed `juliobsz/skills` `/awwwards` build skill and `/jury` evidence-based critique skill, including their references and scripts under `vendor/juliobsz-skills/`.
-- [x] Added `docs/AWWWARDS_SKILLS_INTEGRATION.md` and `AGENCY_WEBSITE_QUALITY_GATE.md`.
-- [x] Updated the required website workflow skill, README, checklist, decision log and reference library so concept/art-direction/visual-critique gates are mandatory for future website work.
-- [x] Audited agency OS documentation and repository navigation; findings are in `AGENCY_OS_AUDIT.md`.
-- [x] Repaired README links and added `CHECKLIST.md` as the central workflow index.
-- [x] Per owner instruction, skipped the reusable website starter.
-- [x] Completed a read-only source audit of `ventablkco-agency/siddaganga-hospital`; findings are documented in `SIDDAGANGA_TECHNICAL_SEO_AUDIT.md`.
-- [x] Confirmed that the Siddaganga repository was not modified during the audit.
+WP4 component audit is intentionally skipped and is not part of this status report.
 
-## Pending decisions and work
-
-- [ ] Review and approve `DEFAULT_WEBSITE_ARCHITECTURE.md` before selecting providers or locking implementation architecture.
-- [ ] Confirm Siddaganga Hospital's final production hostname and preferred HTTPS/host variant before implementing canonical URLs or absolute sitemap references.
-- [ ] Address the P1 findings in `SIDDAGANGA_TECHNICAL_SEO_AUDIT.md`: canonical URLs, robots/sitemap, accurate structured data, and social preview image.
-- [ ] Fix the duplicate font preconnect, replace the generic Astro README, and verify doctor profile content.
-- [ ] Add a small automated QA workflow after checking compatibility with the current Astro and Cloudflare deployment setup.
-- [ ] Validate the vendored audit/screenshot scripts locally with Node, Playwright, Chromium and axe-core; document OS-specific setup differences before the next website rebuild.
-- [ ] Start the Ventablk.co hero redesign under the new workflow: write a project-local `DESIGN.md`, run the `/jury` baseline against the current production build/preview, and explicitly preserve the navbar as a retained component.
-- [ ] Review owner-supplied optimization/component/animation references when provided.
+## Next actions
+1. WP8: add a platform compatibility matrix and documentation/skill validation checks; verify README links and the new canonical skills index.
+2. WP5: execute vendored scripts in a clean Node/Playwright/Chromium environment; capture actual command output and tool versions.
+3. WP7: decide the agency CI baseline and hosting-provider-neutral preview/production model, then add workflows with production approval protected.
+4. Keep WP6 deferred unless the owner explicitly authorizes the reusable starter.
+5. Continue the Ananthreddy project discovery: confirm official English/Kannada name, legal entity, phone/address/map pin, current services, clinician credentials and relationship to Affiniti Scan Centre.
 
 ## Working agreements
-
-1. Work one step at a time and keep user-facing updates concise.
-2. Inspect existing work before changing it; preserve approved designs and production behavior.
-3. Never claim a file, feature, permission, test, or deployment is complete without verification.
-4. Keep credentials, secrets, patient data, and private client information out of this repository.
-5. Update this file after each meaningful session with completed work, blockers, decisions, and the exact next step.
-6. Record durable agency decisions in `DECISIONS.md`; record visual and responsive specifications in `design.md`.
-7. In a new chat, begin by reading this file and relevant project documents.
-8. Treat the client lifecycle as approved but adaptable; document meaningful revisions.
+1. Inspect current files and repository state before changing them.
+2. Do not equate documentation with implementation or implementation with tested operation.
+3. Never claim scripts, tests, deployment, accessibility or SEO validation passed without evidence.
+4. Keep secrets, patient data, CVs, private client records and commercially sensitive material out of this public repository.
+5. Keep client-specific facts and approvals in the relevant client repo, with access controls appropriate to their sensitivity.
+6. Preserve owner approval gates for client concepts and production releases.
+7. Update this tracker after meaningful changes and state the exact next action.
 
 ## Current caution
-
-The agency OS repository remains public by the owner's choice. Keep it limited to reusable blank templates and process documentation. Do not store real client records, private invoices, bank/UPI details, credentials, patient information, applicant CVs, or commercially sensitive client-specific material.
-
-The agency OS is a documentation foundation with vendored creative-build/critique skills and defined QA scripts; local runtime/tool compatibility still needs validation before claiming those scripts ran. It is not a working website starter or automated billing system. Invoice templates contain placeholders and must not be sent as real invoices.
+The agency OS is not yet a complete operational technical platform. WP5 is partial, WP6 is intentionally deferred, WP7 is not ready, and WP8 is partial. The repository contains policy and scripts but has not demonstrated clean-environment execution or CI workflow reliability.
 
 ## Exact next step
-
-For the document library, finish production readiness: (1) replace the typed wordmark in the standalone document layouts with the actual approved vector logo asset from the canonical brand file, (2) export and inspect client-ready PDFs for the quotation, agreement, invoice, and welcome/onboarding pack, (3) validate the quotation/invoice fields and calculations, and (4) have contract and invoice wording reviewed by qualified legal/accounting professionals before real use. Continue the separate Siddaganga SEO work only after confirming the production hostname and HTTPS variant.
+Complete WP8 documentation/compatibility checks, then run WP5 tooling validation in a clean environment. Do not create a starter or CI deployment workflow until the relevant toolchain and hosting decisions are explicit.
