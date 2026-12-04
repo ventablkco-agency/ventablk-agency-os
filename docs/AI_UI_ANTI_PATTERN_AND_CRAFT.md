@@ -1,0 +1,3 @@
+# UI craft standard
+
+Authored design comes from brand-specific composition, copy, imagery, interactions and detail—not a ban list. Before coding, decide audience/journey, visual thesis, type pairing, palette roles/contrast, grid, imagery, states, responsiveness and motion. Challenge default gradients, ubiquitous glassmorphism, repeated card grids, blobs, emoji, generic stock, fake metrics, generic AI copy and gratuitous scroll effects. Use any pattern only with a clear user/brand rationale. Test whether the site is recognisable without logo and whether the static mobile/desktop experience is compelling.
