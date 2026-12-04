@@ -84,3 +84,12 @@ The MIT-licensed `juliobsz/skills` repository was reviewed and vendored at `vend
 - [ ] Use the jury skill to establish an evidence-backed baseline for the Ventablk.co website before rebuilding the hero, retaining the existing navbar as an explicit keep item.
 
 **Residual limitation:** these additions strengthen the repeatable workflow but do not automatically make every agent environment load a skill. The repo now contains the mandatory links in its root README/checklist and required website workflow; any agent environment that has its own skills registry must also register or be pointed at the local skills. Nor does a passing CI build prove visual quality: browser evidence and the jury gate still need to be run.
+
+
+---
+
+## Agent system and SEO upgrade (Dec 2026)
+
+The agent system is layered across concise root guidance, discoverable skills, per-client project instructions and design specs, and deterministic quality scripts. See `docs/AGENT_SYSTEM.md`, `docs/SEO_AEO_GEO_PLAYBOOK.md`, `docs/TECH_STACK_DECISION_MATRIX.md`, `docs/CLIENT_PROJECT_BOOTSTRAP.md`, `docs/AI_UI_ANTI_PATTERN_AND_CRAFT.md`, and `docs/QUALITY_AND_RELEASE_GATES.md`.
+
+Skill discovery compatibility: the existing `skills/` tree is retained. Current Codex-style repository skill discovery uses `.agents/skills/`; the next update adds that directory without breaking legacy references.
