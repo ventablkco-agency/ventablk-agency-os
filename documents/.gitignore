@@ -1,0 +1,4 @@
+# Real client folders and your private agency details never go to this public repo.
+clients/*
+!clients/example/
+agency.local.js

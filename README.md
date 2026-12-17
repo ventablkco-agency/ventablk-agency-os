@@ -1,88 +1,54 @@
-# VentaBlk Co. — Agency Operating System
+# ventablk.co: agency OS
 
-This repository documents the repeatable processes and reusable standards for `ventablk.co — AGENCY`, from lead qualification through hospital website delivery, recurring maintenance, billing, and offboarding.
+One place for everything ventablk.co uses to win, make and deliver work. It covers who we are, what we sell,
+how we look, the four client documents, how we build websites, how we make films, and the 3D kit for those films.
 
-## Start here
+**Anyone (a person or an AI tool) starting work here reads three files first:**
+1. [`agency/PROFILE.md`](agency/PROFILE.md): who we are, who we work for, how we sound.
+2. [`agency/SERVICES.md`](agency/SERVICES.md): what we sell, packages, prices and the five-week process.
+3. [`AGENTS.md`](AGENTS.md): the working rules for AI assistants (Claude, Codex, ChatGPT).
 
-1. **[Progress tracker](PROGRESS.md)** — current status, approvals, blockers, and exact next step.
-2. **[WP5–WP8 readiness audit](docs/WP5-WP8_READINESS_AUDIT.md)** — evidence-based status of automation, starter, CI/CD, and documentation work.
-3. **[Agency OS audit](AGENCY_OS_AUDIT.md)** — gaps and prioritized remediation plan.
-4. **[Checklist index](CHECKLIST.md)** — find the right document for each project stage.
-5. **[Client lifecycle](CLIENT_LIFECYCLE.md)** — end-to-end workflow.
-6. **[Decision log](DECISIONS.md)** — durable agency decisions and rationale.
+## Map
 
-## Reusable component library
+| Folder | What's in it | Start with |
+|---|---|---|
+| [`agency/`](agency/) | Profile, services and prices (`services.json` for tools), decisions, progress | `PROFILE.md` |
+| [`brand/`](brand/) | Logo files, colours, Inter font, tokens (CSS and JSON), favicons, live component sheet | [`BRAND.md`](brand/BRAND.md) |
+| [`documents/`](documents/) | The four client documents: proposal, agreement, invoice and welcome (HTML to PDF) | [`README.md`](documents/README.md) |
+| [`motion/`](motion/) | Film standard, 3D component kit, logo sting, agency ads | [`STANDARD.md`](motion/STANDARD.md) |
+| [`website/`](website/) | How we design, build, check and launch websites; reusable web components | [`README.md`](website/README.md) |
+| [`playbooks/`](playbooks/) | Internal process from first call to offboarding, plus billing | [`README.md`](playbooks/README.md) |
+| [`templates/`](templates/) | Starters for each client project: six project docs, client record, project README | [`README.md`](templates/README.md) |
+| [`.agents/skills/`](.agents/skills/) | Task skills for AI assistants (brand, documents, films, websites, SEO, healthcare…) | [`README.md`](.agents/skills/README.md) |
+| [`dashboard/`](dashboard/) | Laptop-only agency dashboard (Next.js and Postgres in Docker) | [`README.md`](dashboard/README.md) |
+| [`scripts/`](scripts/) | Local repository scanner for the dashboard | [`README.md`](scripts/README.md) |
+| [`vendor/`](vendor/) | Pinned third-party skills (`awwwards`, `jury`, MIT) | |
+| [`archive/`](archive/) | Superseded documents, kept for reference. Don't use them for new work. | [`README.md`](archive/README.md) |
 
-- [Component library gallery](https://ventablkco-agency.github.io/ventablk-agency-os/components/) — categorized visual index for reusable UI and interaction assets (requires GitHub Pages deployment).
-- [Combined interactive preview](https://ventablkco-agency.github.io/ventablk-agency-os/components/preview.html) — menu animations V2/V3/V4 and the ScrollBasedVelocity behavior preview in one page.
-- [How to use React components](components/REACT_COMPONENTS.md) — install, copy, import, configure, and validate reusable React components.
-- [Component registry](COMPONENT_LIBRARY.md) — canonical inventory, readiness status, source links, and intake rules.
+## Live pages (GitHub Pages)
 
-## Website design, implementation and critique standards
+- Brand components: https://ventablkco-agency.github.io/ventablk-agency-os/brand/components/
+- 3D kit gallery: https://ventablkco-agency.github.io/ventablk-agency-os/motion/kit/gallery/
+- Web components: https://ventablkco-agency.github.io/ventablk-agency-os/website/components/
 
-- [Awwwards skills integration contract](docs/AWWWARDS_SKILLS_INTEGRATION.md) — mandatory use of the vendored `/awwwards` build skill and `/jury` critique skill for every new website and substantial redesign.
-- [Agency website quality gate](AGENCY_WEBSITE_QUALITY_GATE.md) — pre-build, visual QA, evidence, preview and release gates.
-- [Vendored upstream skills](vendor/juliobsz-skills/README.md) — upstream provenance, pinned snapshot and MIT license.
+## Figma
 
-## AI agent system and discoverable skills
+- Brand: [ventablk.co](https://www.figma.com/design/K3jb20BHEWnhASaMyPPYUl/ventablk.co): logo source, colours, type.
+- Documents: [Client Document Templates, page "Client documents"](https://www.figma.com/design/MZRXoiQ4cf1Q8nKB7L23NX/VENTABLK-%E2%80%94-Client-Document-Templates?node-id=43-2): the four documents as components.
 
-- [Agent system guide](docs/AGENT_SYSTEM.md) — agency/project/task context layers and compatibility.
-- [Discoverable skills catalogue](.agents/skills/README.md) — task-focused skills and triggers in the current `.agents/skills/` convention.
-- [SEO, AEO and GEO playbook](docs/SEO_AEO_GEO_PLAYBOOK.md) — evidence-led search strategy, local entity work and measurement.
-- [Technology decision matrix](docs/TECH_STACK_DECISION_MATRIX.md) — Astro-first defaults and when to choose another stack.
-- [Client project bootstrap](docs/CLIENT_PROJECT_BOOTSTRAP.md) — consistent setup without copying every agency file.
-- [UI craft standard](docs/AI_UI_ANTI_PATTERN_AND_CRAFT.md) — brand-specific art direction and anti-generic review.
-- [Quality and release gates](docs/QUALITY_AND_RELEASE_GATES.md) — evidence required before review and launch.
+## Using this repo from anywhere
 
-**Important compatibility note:** Codex and ChatGPT Work can use repository instructions/skills in supported workflows. Ordinary ChatGPT chat does not automatically ingest every file from a GitHub URL; provide the relevant `AGENTS.md`, `SKILL.md` and project files or use a connected repository workflow.
+- **Claude Code, Codex, Cursor:** clone the repo. The tool reads `AGENTS.md` (Claude reads it through `CLAUDE.md`)
+  and the skills in `.agents/skills/`.
+- **Claude or ChatGPT in the browser or app:** a GitHub link alone is not read in full. Attach or paste `AGENTS.md`,
+  `agency/PROFILE.md`, `agency/SERVICES.md` and the `SKILL.md` for the task, or connect the repository.
+- **A Claude or ChatGPT Project:** add those same four files as project knowledge, so every chat starts with them.
 
-## Core website standards
+## House rules
 
-- [Design specification](design.md)
-- [Website technical standard](WEBSITE_TECHNICAL_STANDARD.md)
-- [Website project blueprint](WEBSITE_PROJECT_BLUEPRINT.md)
-- [Default website architecture](DEFAULT_WEBSITE_ARCHITECTURE.md) — approval still pending.
-- [Website reference library](WEBSITE_REFERENCE_LIBRARY.md) — Matter.js and UI/animation references.
-- [Interaction asset library](docs/INTERACTION_ASSETS.md) — original supplied UseAnimations menu Lottie files.
-- [Website workflow skill](skills/ventablk-website-workflow/SKILL.md) — required acceptance gates for every site.
-- [Interaction asset reuse skill](skills/ventablk-interaction-assets/SKILL.md) — approved menu animations and accessibility guidance.
-
-## Figma document design system
-
-- [Canonical Figma document template library](FIGMA_DOCUMENT_TEMPLATE_LIBRARY.md) — master Figma links, approved logo source, alternating theme rules, client-logo placeholders, and the required workflow for future client documents.
-
-## Client lifecycle documents
-
-- [Client information template](CLIENT_INFORMATION_TEMPLATE.md)
-- [Onboarding and kickoff pack — internal process](CLIENT_ONBOARDING_KICKOFF.md)
-- [Client welcome pack](CLIENT_WELCOME_PACK.md)
-- [Standalone welcome email](CLIENT_WELCOME_EMAIL.md)
-- [Client discovery questionnaire](CLIENT_DISCOVERY_QUESTIONNAIRE.md)
-- [Client asset and content collection checklist](CLIENT_ASSET_AND_CONTENT_CHECKLIST.md)
-- [Kickoff agenda and action summary](CLIENT_KICKOFF_AGENDA_AND_ACTIONS.md)
-- [Design and content approval workflow](DESIGN_CONTENT_APPROVAL_WORKFLOW.md)
-- [Proposal and statement of work](PROPOSAL_AND_SCOPE_OF_WORK.md)
-- [Website service agreement template](SERVICE_AGREEMENT_TEMPLATE.md) — plain-English agreement aligned with revision, payment, ownership and maintenance defaults.
-- [Launch, handover, and closeout](WEBSITE_HANDOVER_LAUNCH_CLOSEOUT.md)
-- [Maintenance operations](WEBSITE_MAINTENANCE_OPERATIONS.md)
-- [Offboarding and cancellation](CLIENT_OFFBOARDING_CANCELLATION.md)
-- [Client project README starter](CLIENT_PROJECT_README_STARTER.md)
-
-## Billing and invoicing
-
-- [Billing and monthly maintenance billing workflow](BILLING_AND_MAINTENANCE_BILLING.md)
-- [Invoice template specification](INVOICE_TEMPLATE_SPEC.md)
-- [HTML invoice template](invoice-template.html) — placeholders only; not ready to issue as a real invoice.
-
-## Working rules
-
-- Work in small, agreed steps and update documentation after meaningful decisions.
-- Do not claim an implementation, integration, permission, test, or deployment is complete until verified.
-- Keep secrets, credentials, patient information, applicant CVs, form submissions, and private client invoices out of this repository.
-- This repository is currently public. Keep only reusable blank templates here. Switch it to private before adding client-specific or commercially sensitive information.
-- Treat the website blueprint and architecture documents as guidance until a project-specific implementation is built and tested.
-- Legal, tax, privacy, and contract templates require appropriate professional review before being treated as binding terms.
-
-## Scope
-
-The current focus is to turn the documented standards into a reusable website starter with responsive components, technical SEO foundations, automated quality checks, and project-specific implementation records.
+- **This repository is public.** Only blank templates and the agency's own material go here. Never commit client
+  documents, real client data, credentials, `.env` files, invoices, or patient or student information. Client document
+  folders and `documents/agency.local.js` are git-ignored for this reason.
+- Client paperwork is four documents. Don't add more without a decision in `agency/DECISIONS.md`.
+- Never invent facts, reviews, statistics or credentials, and never promise rankings or leads.
+- Legal and tax templates need a professional's review before first real use.

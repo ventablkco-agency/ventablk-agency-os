@@ -1,0 +1,69 @@
+/* Ventablk.co A4 documents. Light paper, black ink: prints cleanly on any office printer. */
+@import url("../brand/tokens.css");
+@page { size: A4; margin: 0; }
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--vb-grey)}
+body{margin:0;font:400 10.5pt/1.5 var(--vb-font);color:var(--vb-ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;min-height:297mm;margin:10mm auto;background:#fff;padding:15mm 18mm 13mm;display:flex;flex-direction:column;position:relative;break-after:page}
+.page:last-child{break-after:auto}
+@media print{html{background:none}.page{margin:0;box-shadow:none}}
+.page>main{flex:1}
+h1{font-weight:900;font-size:26pt;letter-spacing:-.025em;line-height:1.05;margin:0 0 4mm}
+h2{font-weight:700;font-size:12.5pt;letter-spacing:-.01em;margin:6.5mm 0 2.5mm}
+h3{font-weight:700;font-size:10.5pt;margin:0 0 1.5mm}
+p{margin:0 0 3mm;max-width:150mm}
+.lede{font-size:12pt;color:var(--vb-ink);max-width:140mm}
+.soft{color:var(--vb-mid)}
+.small{font-size:8.5pt}
+/* head + foot */
+.head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:5mm;margin-bottom:8mm;border-bottom:1px solid var(--vb-grey)}
+.head img{height:8mm}
+.meta{text-align:right;font-size:9pt;color:var(--vb-mid);line-height:1.45}
+.meta b{display:block;font-weight:900;font-size:16pt;letter-spacing:-.02em;color:var(--vb-ink);margin-bottom:1mm}
+.foot{display:flex;justify-content:space-between;gap:6mm;padding-top:3mm;margin-top:8mm;border-top:1px solid var(--vb-grey);font-size:7.5pt;color:var(--vb-mid)}
+/* parties */
+.parties{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-bottom:8mm}
+.label{font-weight:500;font-size:8pt;color:var(--vb-mid);margin-bottom:1mm}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:9.5pt}
+th{font-weight:500;font-size:8pt;color:var(--vb-mid);text-align:left;padding:0 0 2mm;border-bottom:1px solid var(--vb-ink)}
+td{padding:2.2mm 0;border-bottom:1px solid var(--vb-grey);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+tr.total td{border-bottom:0;border-top:1.5px solid var(--vb-ink);font-weight:700;font-size:12pt;padding-top:3mm}
+/* options */
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:2mm}
+.opt{border:1px solid var(--vb-grey);padding:4mm 4mm;display:flex;flex-direction:column}
+.opt.rec{border:2px solid var(--vb-ink)}
+.opt .tag{font-size:8pt;font-weight:500;background:var(--vb-ink);color:var(--vb-ivory);align-self:flex-start;padding:.6mm 2mm;margin:-1mm 0 2mm}
+.opt .price{font-weight:900;font-size:19pt;letter-spacing:-.02em;margin:1mm 0 3mm}
+.opt ul{margin:0;padding:0;list-style:none;font-size:9pt}
+.opt li{padding:1.3mm 0;border-top:1px solid var(--vb-grey)}
+.opt li.no{color:var(--vb-mid);text-decoration:line-through}
+/* lists */
+ul.ticks{list-style:none;padding:0;margin:0 0 3mm}
+ul.ticks li{padding-left:6mm;position:relative;margin:0 0 1.6mm}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.62em;width:3.2mm;height:1.1mm;background:var(--vb-ink)}
+ol.steps{padding:0;margin:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:9mm 1fr;padding:2.4mm 0;border-top:1px solid var(--vb-grey)}
+ol.steps li::before{content:counter(s);font-weight:900;font-size:13pt;line-height:1.1}
+.check{list-style:none;padding:0;margin:0;columns:2;column-gap:10mm;font-size:9.5pt}
+.check li{break-inside:avoid;padding:1.6mm 0 1.6mm 7mm;position:relative;border-top:1px solid var(--vb-grey)}
+.check li::before{content:"";position:absolute;left:0;top:2.4mm;width:3.6mm;height:3.6mm;border:1.2px solid var(--vb-ink)}
+/* clauses */
+.clauses{columns:2;column-gap:9mm;font-size:8.6pt;line-height:1.42}
+.clauses section{break-inside:avoid;margin-bottom:3.2mm}
+.clauses h3{font-size:9.3pt}
+.clauses p{margin:0}
+/* sign */
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:12mm;margin-top:9mm}
+.sign div{border-top:1px solid var(--vb-ink);padding-top:2mm;font-size:8.5pt;color:var(--vb-mid)}
+.sign b{display:block;color:var(--vb-ink);font-weight:700;font-size:9.5pt}
+/* callout */
+.callout{background:var(--vb-lavender);padding:5mm 6mm;margin:6mm 0}
+.callout h3{margin-bottom:1mm}
+.callout p{margin:0}
+.pay{display:grid;grid-template-columns:1fr 32mm;gap:8mm;align-items:start;margin-top:8mm;padding:5mm 6mm;border:1px solid var(--vb-grey)}
+.qr{width:32mm;height:32mm;border:1px dashed var(--vb-mid);display:grid;place-items:center;text-align:center;font-size:7.5pt;color:var(--vb-mid)}
+.qr img{width:100%;height:100%}
+.stamp{position:absolute;top:58mm;right:18mm;border:2px solid var(--vb-ink);font-weight:900;font-size:14pt;padding:1.5mm 4mm;letter-spacing:.02em;transform:rotate(-4deg)}
+.missing{background:var(--vb-lavender);outline:1px dashed var(--vb-purple)}

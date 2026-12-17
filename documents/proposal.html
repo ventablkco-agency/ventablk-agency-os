@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><head><title>Proposal</title>
+<meta charset="utf-8">
+<link rel="stylesheet" href="doc.css">
+<script src="agency.js"></script>
+<script src="agency.local.js" onerror="void 0"></script>
+<script>document.write('<script src="'+(new URLSearchParams(location.search).get('data')||'clients/example/data.js')+'"><\/script>')</script>
+</head><body>
+<div class="page">
+  <header class="head"><img src="../brand/logo/wordmark-black.svg" alt="ventablk.co">
+    <div class="meta"><b>Proposal</b><span data-f="proposal.no"></span><br>For <span data-f="client.name"></span><br><span data-f="proposal.date"></span></div></header>
+  <main>
+    <h1 data-f="proposal.headline"></h1>
+    <p class="lede" data-f="proposal.lede"></p>
+    <h2>What you get</h2>
+    <ul class="ticks" id="gets"></ul>
+    <h2>Choose your option</h2>
+    <div class="options" id="options"></div>
+    <p class="small soft" style="margin-top:3mm"><span data-f="proposal.extras"></span> After the included months, the Care Plan is <span data-f="proposal.care_plan" data-fmt="inr"></span> a month: hosting care, updates, backups, small edits, Google posts and a monthly report.</p>
+  </main>
+  <footer class="foot"><span data-f="agency.web"></span><span data-f="agency.email"></span><span data-f="agency.phone"></span><span>Proposal 1/2</span></footer>
+</div>
+<div class="page">
+  <header class="head"><img src="../brand/logo/wordmark-black.svg" alt="ventablk.co"><div class="meta"><span data-f="proposal.no"></span></div></header>
+  <main>
+    <h2 style="margin-top:0">How payment works</h2>
+    <table id="pay"><thead><tr><th>Stage</th><th class="num">Share</th><th class="num">Essential</th><th class="num">Complete</th><th class="num">Premium</th></tr></thead><tbody></tbody></table>
+    <p class="small soft" style="margin-top:2mm" id="fullpay"></p>
+    <div class="callout"><h3>Our promise</h3><p data-f="proposal.guarantee"></p></div>
+    <h2>Five weeks, start to launch</h2>
+    <ol class="steps" id="timeline"></ol>
+    <h2>To accept</h2>
+    <p>Tick an option, sign below and pay the advance. We start the same day. This proposal is valid until <span data-f="proposal.valid_until"></span>.</p>
+    <p>Option: &nbsp; ☐ Essential &nbsp;&nbsp; ☐ Complete &nbsp;&nbsp; ☐ Premium</p>
+    <div class="sign"><div><b data-f="client.name"></b>Name, signature and date</div><div><b data-f="agency.name"></b>Signature and date</div></div>
+  </main>
+  <footer class="foot"><span data-f="agency.web"></span><span data-f="agency.email"></span><span data-f="agency.phone"></span><span>Proposal 2/2</span></footer>
+</div>
+<script>
+window.render = (D)=>{
+  const P=D.proposal, el=(t,h,c)=>{const e=document.createElement(t); if(c) e.className=c; e.innerHTML=h; return e;};
+  P.gets.forEach(g=>document.getElementById('gets').append(el('li',g)));
+  P.options.forEach(o=>{ const d=el('div', (o.recommended?'<span class="tag">Recommended</span>':'')+'<h3>'+o.name+'</h3><div class="price">'+inr(o.price)+'</div><ul>'+o.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>', 'opt'+(o.recommended?' rec':'')); document.getElementById('options').append(d); });
+  const tb=document.querySelector('#pay tbody');
+  P.payment.forEach(([l,p])=> tb.append(el('tr','<td>'+l+'</td><td class="num">'+p+'%</td>'+P.options.map(o=>'<td class="num">'+inr(Math.round(o.price*p/100))+'</td>').join(''))));
+  document.getElementById('fullpay').textContent='Pay in full at the start and take '+P.full_discount+'% off: '+P.options.map(o=>o.name+' '+inr(Math.round(o.price*(1-P.full_discount/100)))).join(', ')+'.';
+  P.timeline.forEach(([w,t])=>document.getElementById('timeline').append(el('li','<span><b>'+w+'.</b> '+t+'</span>')));
+};
+</script>
+<script src="fill.js"></script>
+</body></html>

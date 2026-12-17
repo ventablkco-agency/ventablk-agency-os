@@ -1,9 +1,14 @@
-# VentaBlk skills catalogue
+# ventablk.co skills
 
 Skills are focused workflows; do not load every skill for every task. Read the matching `SKILL.md` when its trigger applies.
 
 | Skill | Trigger |
 |---|---|
+| [ventablk-brand](ventablk-brand/SKILL.md) | Anything with our logo, colours or type |
+| [ventablk-documents](ventablk-documents/SKILL.md) | Proposal, agreement, invoice/receipt, welcome |
+| [ventablk-motion](ventablk-motion/SKILL.md) | Any film, reel, ad, sting or animation |
+| [ventablk-website-workflow](ventablk-website-workflow/SKILL.md) | Every client website build, redesign, audit or fix (start here) |
+| [ventablk-interaction-assets](ventablk-interaction-assets/SKILL.md) | Menu animations, physics interactions |
 | [design-direction](design-direction/SKILL.md) | New site / major redesign before code |
 | [ui-craft](ui-craft/SKILL.md) | Visual design and critique |
 | [astro-implementation](astro-implementation/SKILL.md) | Astro implementation and refactoring |
@@ -20,4 +25,4 @@ Skills are focused workflows; do not load every skill for every task. Read the m
 ## Use
 Read the skill's frontmatter description to decide whether it applies. For a hospital project, normally use design-direction, ui-craft, healthcare-site, astro-implementation, local-seo-entity, seo-technical, answer-content, accessibility-performance and prelaunch-audit as relevant. Invoke seo-measurement when access and measurement setup are in scope.
 
-The original agency-specific skills remain at `/skills/` for legacy references. This directory is the canonical discoverable catalog for new skills.
+This directory is the only skills catalogue (the old `/skills/` folder was merged into it). Agency-wide entry point: `/AGENTS.md`.

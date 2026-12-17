@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ventablk.co brand components</title>
+<link rel="icon" href="../icons/favicon.svg">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="components.css">
+</head>
+<body>
+<main class="sheet">
+
+  <header class="sheet-head">
+    <img class="vb-wordmark" src="../logo/wordmark-black.svg" alt="ventablk.co" style="--h:56px">
+    <p class="sheet-lede">Brand components. Copy the markup and classes from this page; every value comes from <code>tokens.css</code>.</p>
+  </header>
+
+  <!-- 1. Marks -->
+  <section class="block">
+    <h2 class="vb-h2">Marks</h2>
+    <div class="grid-3">
+      <figure class="tile tile--ivory"><img class="vb-wordmark" src="../logo/wordmark-black.svg" alt="ventablk.co" style="--h:44px"></figure>
+      <figure class="tile tile--black"><img class="vb-wordmark" src="../logo/wordmark-ivory.svg" alt="ventablk.co" style="--h:44px"></figure>
+      <figure class="tile tile--lavender"><img class="vb-wordmark" src="../logo/wordmark-black.svg" alt="ventablk.co" style="--h:44px"></figure>
+      <figure class="tile tile--ivory"><img src="../logo/stacked-black.svg" alt="ventablk.co" style="height:72px"></figure>
+      <figure class="tile tile--black"><img src="../logo/monogram-ivory.svg" alt="ventablk.co monogram" style="height:64px"></figure>
+      <figure class="tile tile--lavender"><img src="../logo/monogram-black.svg" alt="ventablk.co monogram" style="height:64px"></figure>
+    </div>
+  </section>
+
+  <!-- 2. Rules -->
+  <section class="block">
+    <h2 class="vb-h2">Clear space and minimum size</h2>
+    <div class="grid-2">
+      <figure class="tile tile--ivory rule-demo">
+        <div class="clear"><img src="../logo/wordmark-black.svg" alt="" style="height:60px"></div>
+        <figcaption>Keep one bar-height (x) clear on every side. x is the height of the bar under .co.</figcaption>
+      </figure>
+      <figure class="tile tile--ivory rule-demo">
+        <div class="mins">
+          <span><img src="../logo/wordmark-black.svg" alt="" style="width:80px"><small>Wordmark: 80 px / 20 mm wide</small></span>
+          <span><img src="../icons/favicon.svg" alt="" style="width:16px"><small>Monogram: 16 px, on its tile</small></span>
+        </div>
+      </figure>
+    </div>
+    <div class="grid-3 donts">
+      <figure class="tile tile--ivory"><img src="../logo/wordmark-black.svg" alt="" style="height:40px;width:300px"><figcaption>Do not stretch</figcaption></figure>
+      <figure class="tile tile--ivory"><img src="../logo/wordmark-black.svg" alt="" style="height:40px;filter:invert(48%) sepia(80%) saturate(3000%) hue-rotate(200deg)"><figcaption>Do not recolour</figcaption></figure>
+      <figure class="tile tile--ivory crowd"><img src="../logo/wordmark-black.svg" alt="" style="height:40px"><span>Website design</span><figcaption>Do not crowd</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- 3. Type -->
+  <section class="block">
+    <h2 class="vb-h2">Type: Inter</h2>
+    <div class="type-stack">
+      <p class="vb-display">Websites that bring patients in.</p>
+      <p class="vb-h1">Headline, Inter Black 900</p>
+      <p class="vb-h2 as-p">Section heading, Inter Bold 700</p>
+      <p class="vb-body">Body text, Inter Regular 400 at 16 px, line height 1.55. One family keeps documents, slides and films looking like one studio.</p>
+      <p class="vb-label">Label, Inter Medium 500</p>
+    </div>
+  </section>
+
+  <!-- 4. UI -->
+  <section class="block">
+    <h2 class="vb-h2">Buttons and links</h2>
+    <div class="row">
+      <a class="vb-btn" href="#">Book a call</a>
+      <a class="vb-btn vb-btn--ghost" href="#">See the work</a>
+      <a class="vb-link" href="#">Read the proposal</a>
+    </div>
+    <div class="row on-black">
+      <a class="vb-btn vb-btn--ivory" href="#">Book a call</a>
+      <a class="vb-btn vb-btn--ghost-ivory" href="#">See the work</a>
+    </div>
+  </section>
+
+  <!-- 5. Documents -->
+  <section class="block">
+    <h2 class="vb-h2">Document header and footer</h2>
+    <div class="doc-demo">
+      <div class="vb-doc-head">
+        <img src="../logo/wordmark-black.svg" alt="ventablk.co" class="vb-doc-logo">
+        <div class="vb-doc-meta"><span class="vb-doc-title">Invoice</span><span>No. VB-2026-014</span><span>17 Dec 2026</span></div>
+      </div>
+      <div class="doc-gap"></div>
+      <div class="vb-doc-foot"><span>ventablk.co</span><span>{{agency_email}}</span><span>INV-01</span></div>
+    </div>
+  </section>
+
+  <!-- 6. Credit on client work -->
+  <section class="block">
+    <h2 class="vb-h2">Credit line on client work</h2>
+    <p class="vb-body">Client posters, films and sites use the client's own brand. Ventablk appears only as this line, in the client's text colour.</p>
+    <div class="row"><span class="vb-credit">Made by ventablk.co</span></div>
+  </section>
+
+  <!-- 7. Social and video frames -->
+  <section class="block">
+    <h2 class="vb-h2">Social and video frames</h2>
+    <div class="frames">
+      <figure class="frame frame--45"><div class="safe"></div><figcaption>Post 4:5, 1080 x 1350. Safe area 80 px.</figcaption></figure>
+      <figure class="frame frame--916"><div class="safe safe--story"></div><figcaption>Story / reel 9:16, 1080 x 1920. Keep 250 px top, 340 px bottom clear.</figcaption></figure>
+      <figure class="frame frame--end">
+        <div class="end-card"><img src="../logo/wordmark-ivory.svg" alt="ventablk.co"></div>
+        <figcaption>End card: wordmark on black, bar draws under .co, hold 1.0 s.</figcaption>
+      </figure>
+      <figure class="frame frame--lower">
+        <div class="lower-third"><span class="lt-name">Dr. Name Surname</span><span class="lt-role">Role, Hospital</span></div>
+        <figcaption>Lower third: black bar, ivory text.</figcaption>
+      </figure>
+      <figure class="frame frame--cap">
+        <div class="caption-demo"><span>Book on WhatsApp in one tap.</span><span>Second line: the Kannada caption, in the client font.</span></div>
+        <figcaption>Captions: two lines max, ivory on a black box, above the bottom safe area.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+</main>
+</body>
+</html>

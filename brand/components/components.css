@@ -1,0 +1,72 @@
+/* Ventablk.co components. Requires ../tokens.css. Prefix: vb- */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--vb-paper);color:var(--vb-ink);font:var(--vb-w-regular) var(--vb-text-md)/1.55 var(--vb-font);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+
+/* Marks */
+.vb-wordmark{height:var(--h,40px);width:auto}
+
+/* Type */
+.vb-display{font-weight:var(--vb-w-black);font-size:clamp(2.5rem,6vw,var(--vb-text-5xl));letter-spacing:var(--vb-track-display);line-height:.95;margin:0}
+.vb-h1{font-weight:var(--vb-w-black);font-size:var(--vb-text-3xl);letter-spacing:-.02em;line-height:1.05;margin:0}
+.vb-h2{font-weight:var(--vb-w-bold);font-size:var(--vb-text-xl);letter-spacing:-.01em;line-height:1.2;margin:0 0 var(--vb-s5)}
+.vb-body{max-width:62ch;margin:0 0 var(--vb-s4)}
+.vb-label{font-weight:var(--vb-w-medium);font-size:var(--vb-text-sm);color:var(--vb-ink-soft);margin:0}
+
+/* Buttons: pill, black. Ghost has a 1px rule. Hover lifts the bar, press settles. */
+.vb-btn{display:inline-flex;align-items:center;gap:var(--vb-s2);min-height:44px;padding:0 var(--vb-s5);border-radius:var(--vb-radius-btn);background:var(--vb-ink);color:var(--vb-paper);font-weight:var(--vb-w-medium);text-decoration:none;border:1px solid var(--vb-ink);transition:transform var(--vb-dur-1) var(--vb-ease-out),background var(--vb-dur-1)}
+.vb-btn:hover{transform:translateY(-2px)}
+.vb-btn:active{transform:translateY(0)}
+.vb-btn:focus-visible,.vb-link:focus-visible{outline:2px solid var(--vb-accent);outline-offset:3px}
+.vb-btn--ghost{background:transparent;color:var(--vb-ink)}
+.vb-btn--ivory{background:var(--vb-paper);color:var(--vb-ink);border-color:var(--vb-paper)}
+.vb-btn--ghost-ivory{background:transparent;color:var(--vb-paper);border-color:var(--vb-paper)}
+/* Link: the brand bar as underline, drawn on hover */
+.vb-link{color:var(--vb-ink);font-weight:var(--vb-w-medium);text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;padding-bottom:2px;transition:background-size var(--vb-dur-2) var(--vb-ease-out)}
+.vb-link:hover{background-size:100% 6px}
+@media (prefers-reduced-motion:reduce){.vb-btn,.vb-link{transition:none}}
+
+/* Documents (A4) */
+.vb-doc-head{display:flex;justify-content:space-between;align-items:flex-end;padding-bottom:var(--vb-s4);border-bottom:var(--vb-rule-w) solid var(--vb-rule)}
+.vb-doc-logo{height:28px}
+.vb-doc-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:var(--vb-text-sm);color:var(--vb-ink-soft)}
+.vb-doc-title{font-weight:var(--vb-w-black);font-size:var(--vb-text-2xl);letter-spacing:-.02em;color:var(--vb-ink);line-height:1}
+.vb-doc-foot{display:flex;justify-content:space-between;padding-top:var(--vb-s3);border-top:var(--vb-rule-w) solid var(--vb-rule);font-size:var(--vb-text-xs);color:var(--vb-ink-soft)}
+
+/* Credit line on client work */
+.vb-credit{font-size:var(--vb-text-xs);font-weight:var(--vb-w-medium);opacity:.8}
+
+/* ---------- Sheet layout (this page only) ---------- */
+.sheet{max-width:1120px;margin:0 auto;padding:var(--vb-s8) var(--vb-s5)}
+.sheet-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--vb-s4);padding-bottom:var(--vb-s7);border-bottom:1px solid var(--vb-rule)}
+.sheet-lede{color:var(--vb-ink-soft);margin:0}
+code{font-size:.9em;background:var(--vb-accent-ground);padding:1px 5px}
+.block{padding:var(--vb-s7) 0;border-bottom:1px solid var(--vb-rule)}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--vb-s4)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--vb-s4);margin-bottom:var(--vb-s4)}
+.tile{margin:0;min-height:180px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:var(--vb-s3);padding:var(--vb-s5);border:1px solid var(--vb-rule)}
+.tile--ivory{background:#fff}.tile--black{background:var(--vb-black);border-color:var(--vb-black)}.tile--lavender{background:var(--vb-lavender);border-color:var(--vb-lavender)}
+.tile figcaption{font-size:var(--vb-text-sm);color:var(--vb-ink-soft);text-align:center}
+.clear{outline:1px dashed var(--vb-accent);padding:12px}
+.mins{display:flex;gap:var(--vb-s7);align-items:flex-end}.mins span{display:flex;flex-direction:column;gap:var(--vb-s2);align-items:flex-start}.mins small{font-size:var(--vb-text-xs);color:var(--vb-ink-soft)}
+.donts figcaption::before{content:"✕ ";font-weight:700}
+.crowd{position:relative}.crowd span{font-size:12px;margin-top:-10px}
+.type-stack{display:flex;flex-direction:column;gap:var(--vb-s4)}.as-p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:var(--vb-s4);align-items:center;padding:var(--vb-s4) 0}
+.on-black{background:var(--vb-black);padding:var(--vb-s5)}
+.doc-demo{background:#fff;border:1px solid var(--vb-rule);padding:var(--vb-s6);max-width:640px}.doc-gap{height:120px}
+.frames{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:var(--vb-s5);align-items:start}
+.frame{margin:0;display:flex;flex-direction:column;gap:var(--vb-s2)}
+.frame figcaption{font-size:var(--vb-text-xs);color:var(--vb-ink-soft)}
+.frame--45>.safe,.frame--916>.safe{position:relative;background:var(--vb-grey);aspect-ratio:4/5}
+.frame--916>.safe{aspect-ratio:9/16}
+.safe::after{content:"";position:absolute;inset:7.4%;outline:1px dashed var(--vb-black)}
+.safe--story::after{inset:13% 7.4% 17.7%}
+.end-card{aspect-ratio:16/9;background:var(--vb-black);display:grid;place-items:center}.end-card img{width:52%}
+.lower-third{aspect-ratio:16/9;background:var(--vb-grey);display:flex;flex-direction:column;justify-content:flex-end;padding:8%}
+.lower-third span{background:var(--vb-black);color:var(--vb-ivory);width:max-content;padding:4px 10px}
+.lt-name{font-weight:var(--vb-w-bold);font-size:14px}.lt-role{font-size:11px}
+.caption-demo{aspect-ratio:9/16;background:var(--vb-grey);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;padding:0 6% 22%}
+.caption-demo span{background:var(--vb-black);color:var(--vb-ivory);font-weight:var(--vb-w-bold);font-size:12px;padding:3px 8px;text-align:center}
+.caption-demo span[lang=kn]{font-family:"Noto Sans Kannada",sans-serif;font-weight:600}
+@media (max-width:720px){.grid-3,.grid-2{grid-template-columns:1fr}}
