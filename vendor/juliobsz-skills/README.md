@@ -7,6 +7,6 @@ License: MIT; see [LICENSE](LICENSE).
 - [`awwwards/SKILL.md`](awwwards/SKILL.md): build and redesign workflow.
 - [`jury/SKILL.md`](jury/SKILL.md): blind critique/QA workflow.
 - Each skill's `references/` and `scripts/` directories are included as their workflow expects.
-- Ventablk-specific precedence and invocation: [integration contract](../../docs/AWWWARDS_SKILLS_INTEGRATION.md).
+- Ventablk-specific precedence and invocation: [integration contract](../../website/standards/AWWWARDS_SKILLS_INTEGRATION.md).
 
 Upstream project and author retain their attribution. This copy is a pinned snapshot; update only through the documented review procedure.

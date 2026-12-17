@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><title>Welcome</title>
+<meta charset="utf-8">
+<link rel="stylesheet" href="doc.css">
+<script src="agency.js"></script>
+<script src="agency.local.js" onerror="void 0"></script>
+<script>document.write('<script src="'+(new URLSearchParams(location.search).get('data')||'clients/example/data.js')+'"><\/script>')</script>
+</head><body>
+<div class="page">
+  <header class="head"><img src="../brand/logo/wordmark-black.svg" alt="ventablk.co">
+    <div class="meta"><b>Welcome</b><span data-f="client.name"></span><br><span data-f="welcome.date"></span></div></header>
+  <main>
+    <h1>Let's build it.</h1>
+    <p class="lede">Thank you for choosing us. Here is everything that happens next, and the one list we need from you.</p>
+    <h2>Next steps</h2>
+    <ol class="steps">
+      <li><span><b>Sign and pay the advance.</b> The agreement and first invoice are attached. Work starts the day both arrive.</span></li>
+      <li><span><b>Send the list below.</b> WhatsApp or email is fine; photos straight from your phone are fine too.</span></li>
+      <li><span><b>Kickoff call, 20 minutes.</b> <span data-f="welcome.kickoff"></span>. We agree the dates for each approval.</span></li>
+      <li><span><b>Approve twice.</b> Once for the content, once for the design. Then we build, test and launch.</span></li>
+    </ol>
+    <h2>What we need from you</h2>
+    <ul class="check" id="needs">
+      <li>Logo file (the best quality you have)</li>
+      <li>Your business name, exactly as it should appear, in each language the site uses</li>
+      <li>Address, phone and WhatsApp numbers, opening hours</li>
+      <li>Each person to be shown: name, role, qualification where relevant, and a photo</li>
+      <li>The services or products you offer</li>
+      <li>Photos of your place and your work (we can visit to take them)</li>
+      <li>Manager access to your Google Business Profile</li>
+      <li>Consent from anyone shown in photos</li>
+      <li>Two websites you like, and why</li>
+    </ul>
+    <div class="callout"><h3>One contact, one channel</h3><p>Questions go to <span data-f="agency.phone"></span> on WhatsApp or <span data-f="agency.email"></span>. We reply within one working day.</p></div>
+  </main>
+  <footer class="foot"><span data-f="agency.web"></span><span data-f="agency.email"></span><span data-f="agency.phone"></span></footer>
+</div>
+<script src="fill.js"></script>
+<script>/* A client-specific list in data.js (welcome.needs) replaces the general one. */
+  const N=(window.DOC.welcome||{}).needs; if(N&&N.length){ const u=document.getElementById('needs'); u.innerHTML=''; N.forEach(t=>{const li=document.createElement('li'); li.textContent=t; u.append(li);}); }</script>
+</body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ventablk.co 3D kit</title>
+<link rel="stylesheet" href="../../../brand/tokens.css">
+<style>
+  body { margin: 0; background: var(--vb-black, #060606); color: var(--vb-ivory, #FAF9F5); font-family: Inter, system-ui, sans-serif; }
+  main { display: grid; grid-template-columns: minmax(260px, 340px) 1fr; gap: 32px; padding: 32px; min-height: 100vh; box-sizing: border-box; }
+  h1 { font-weight: 900; letter-spacing: -0.034em; font-size: 32px; margin: 0 0 8px; }
+  p { color: #D4D1CF; line-height: 1.55; margin: 0 0 20px; font-size: 15px; }
+  nav button { display: block; width: 100%; text-align: left; background: none; border: 0; color: #D4D1CF; font: 500 16px/1.2 Inter, sans-serif; padding: 12px 0; border-bottom: 1px solid #575759; cursor: pointer; }
+  nav button[aria-pressed="true"] { color: #FAF9F5; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+  nav button:focus-visible, input:focus-visible { outline: 2px solid #9E7AFF; outline-offset: 3px; }
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  canvas { height: min(80vh, 960px); aspect-ratio: 9 / 16; width: auto; background: #060606; border-radius: 12px; }
+  label { font-size: 14px; color: #D4D1CF; display: flex; gap: 12px; align-items: center; }
+  input[type=range] { width: min(60vw, 480px); accent-color: #9E7AFF; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } canvas { height: 70vh; } }
+  body.shot main { display: block; padding: 0; } body.shot aside, body.shot label { display: none; }
+  body.shot canvas { height: 1920px; width: 1080px; border-radius: 0; }
+</style>
+</head>
+<body>
+<main>
+  <aside>
+    <h1>3D kit</h1>
+    <p>Every component of the ventablk.co film kit, live. Each frame is a pure function of time, so what you scrub here is exactly what renders.</p>
+    <nav id="nav" aria-label="Components"></nav>
+  </aside>
+  <div class="stage">
+    <canvas id="gl" width="1080" height="1920" aria-label="Component preview"></canvas>
+    <label>Time <input id="t" type="range" min="0" max="6" step="0.0333" value="0"> <output id="tv">0.00 s</output></label>
+  </div>
+</main>
+<script type="module">
+import { createStage, key, u, pulse, BRAND } from '../vb3d.js';
+import { monogram, wordmark, cursorBar } from '../components/brand.js';
+import { panel, phone, screenWall } from '../components/screens.js';
+import { aurora, lightLines, particles } from '../components/atmosphere.js';
+import { glyph } from '../components/glyphs.js';
+
+const q = new URLSearchParams(location.search);
+if (q.has('shot')) document.body.classList.add('shot');
+const canvas = document.getElementById('gl');
+const IMG = '../../../brand/components/preview.png';
+
+// Each demo builds its parts once and returns a shot(t).
+const DEMOS = {
+  'Glass monogram': async (s) => {
+    const bg = s.add(await aurora(s));
+    const m = s.add(await monogram(s, { material: 'glass' }));
+    return (t) => {
+      bg.set({ time: t });
+      m.set({ rotation: [key(t, [[0, 0.5], [3, 0.05, 'expoOut']]), key(t, [[0, -1.2], [3, 0.25, 'expoOut'], [6, -0.25]]), 0], scale: key(t, [[0, 2.2], [1.2, 0.85, 'expoOut']]), glow: key(t, [[1.6, 0], [2.0, 1, 'expoOut']]) });
+      return { camera: [0, 0.1, key(t, [[0, 10], [6, 9, 'sineInOut']])], bloom: 0.35 + pulse(t, 2, 0.2) * 0.3 };
+    };
+  },
+  'Chrome wordmark sting': async (s) => {
+    const bg = s.add(await aurora(s));
+    const w = s.add(await wordmark(s, { material: 'chrome' }));
+    return (t) => {
+      bg.set({ time: t, intensity: 0.7 });
+      const r = key(t, [[0.4, 0], [1.3, 1, 'expoInOut']]);
+      w.set({ reveal: r, barX: r, glow: key(t, [[1.25, 0], [1.4, 1.4, 'expoOut'], [2.4, 0.3]]), rotation: [0, key(t, [[0, -0.35], [4, 0.12, 'sineInOut']]), 0], scale: 0.58 });
+      return { camera: [0, 0, key(t, [[0, 9.5], [6, 8.6]])] };
+    };
+  },
+  'Cursor bar': async (s) => {
+    const bg = s.add(await aurora(s));
+    const b = s.add(await cursorBar(s));
+    return (t) => {
+      bg.set({ time: t });
+      const x = key(t, [[0.6, -1.6], [1.5, 1.4, 'expoInOut']]);
+      b.set({ position: [x, 0, 0], length: key(t, [[0.6, 0.6], [1.0, 1.6, 'expoOut'], [1.6, 0.8, 'expoOut']]), blink: t < 0.6 ? (Math.floor(t * 5) % 2 ? 0 : 1) : 1, trail: key(t, [[0.6, 0], [1.0, 1], [2.2, 0]]), trailLength: 4 });
+      return { camera: [0, 0.4, 9] };
+    };
+  },
+  'Particles to mark': async (s) => {
+    const bg = s.add(await aurora(s));
+    const p = s.add(await particles(s, { count: 9000 }));
+    return (t) => {
+      bg.set({ time: t, intensity: 0.6 });
+      p.set({ time: t, assemble: key(t, [[0.3, 0], [3.2, 1, 'sineInOut']]), rotation: [0, key(t, [[0, 0.6], [3.4, 0, 'expoOut']]), 0] });
+      return { camera: [0, 0, key(t, [[0, 12], [4, 9, 'sineInOut']])] };
+    };
+  },
+  'Light lines': async (s) => {
+    const bg = s.add(await aurora(s));
+    const l = s.add(await lightLines(s, { count: 9 }));
+    return (t) => {
+      bg.set({ time: t });
+      l.set({ progress: key(t, [[0, 0], [2.6, 1, 'expoOut']]) });
+      return { camera: [key(t, [[0, -1.5], [6, 1.5]]), 0, 11], target: [0, 0, -1] };
+    };
+  },
+  'Floating screen': async (s) => {
+    const bg = s.add(await aurora(s));
+    const p = s.add(await panel(s, { image: IMG, width: 2.4, height: 1.5 }));
+    return (t) => {
+      bg.set({ time: t });
+      p.set({ rotation: [key(t, [[0, 0.7], [1.2, 0.12, 'expoOut']]), key(t, [[0, -0.5], [6, 0.3, 'sineInOut']]), 0], scroll: key(t, [[1.5, 0], [5, 1, 'sineInOut']]) });
+      return { camera: [0, 0, key(t, [[0, 10], [6, 8.2, 'sineInOut']])] };
+    };
+  },
+  'Phone': async (s) => {
+    const bg = s.add(await aurora(s));
+    const p = s.add(await phone(s, { image: IMG }));
+    return (t) => {
+      bg.set({ time: t });
+      p.set({ rotation: [0.12, key(t, [[0, -0.9], [2, 0.25, 'expoOut'], [6, -0.2, 'sineInOut']]), 0.04], scroll: key(t, [[2, 0], [5.5, 1, 'sineInOut']]) });
+      return { camera: [0, 0, 9.5] };
+    };
+  },
+  'Screen wall': async (s) => {
+    const bg = s.add(await aurora(s));
+    const w = s.add(await screenWall(s, { images: Array(9).fill(IMG), cols: 3, width: 1.6, height: 1.0 }));
+    return (t) => {
+      bg.set({ time: t, intensity: 0.8 });
+      w.set({ spread: key(t, [[0.2, 0.05], [1.6, 1, 'expoOut']]), rotation: [0.12, key(t, [[0, 0.35], [6, -0.2, 'sineInOut']]), 0] });
+      return { camera: [0, 0, key(t, [[0, 13], [6, 10.5, 'sineInOut']])] };
+    };
+  },
+  'Service glyphs': async (s) => {
+    const bg = s.add(await aurora(s));
+    const kinds = ['website', 'search', 'brand', 'motion', 'care'];
+    const g = [];
+    for (const k of kinds) g.push(s.add(await glyph(s, { kind: k })));
+    return (t) => {
+      bg.set({ time: t });
+      const i = Math.min(kinds.length - 1, Math.floor(t / 1.2));
+      g.forEach((p, k) => p.set({ visible: k === i, time: t, rotation: [0.15, -0.5 + (t % 1.2) * 0.5, 0], scale: key(t % 1.2, [[0, 0.95], [0.4, 0.72, 'expoOut']]) }));
+      return { camera: [0, 0.3, 9] };
+    };
+  },
+};
+
+const stage = await createStage(canvas, { width: 1080, height: 1920, env: q.get('env') || 'studio', bloom: true, dof: false });
+const nav = document.getElementById('nav');
+const slider = document.getElementById('t'), out = document.getElementById('tv');
+let shot = null, current = null;
+async function load(name) {
+  // one demo per page load (buttons reload with ?demo=), so the stage starts empty
+  current = name;
+  shot = await DEMOS[name](stage);
+  [...nav.children].forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)));
+  draw();
+}
+function draw() { const t = +slider.value; out.textContent = t.toFixed(2) + ' s'; stage.renderAt(t, shot); }
+for (const name of Object.keys(DEMOS)) {
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => location.search = '?demo=' + encodeURIComponent(name); nav.appendChild(b);
+}
+slider.oninput = draw;
+await load(q.get('demo') && DEMOS[q.get('demo')] ? q.get('demo') : Object.keys(DEMOS)[0]);
+if (q.has('t')) { slider.value = q.get('t'); draw(); }
+window.__ready = true;
+window.__seek = (t) => { slider.value = t; draw(); };
+</script>
+</body>
+</html>

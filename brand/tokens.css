@@ -1,0 +1,68 @@
+/* Ventablk.co brand tokens
+   Source of truth: Figma file K3jb20BHEWnhASaMyPPYUl (Brandboard 42:3, master group 20:2).
+   Use these variables everywhere: web, documents, video. Do not add colours or fonts. */
+
+@font-face {
+  font-family: "Inter";
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Palette: the six brandboard colours */
+  --vb-black: #060606;   /* Pitch Black: ink, dark grounds, money documents */
+  --vb-ivory: #FAF9F5;   /* Ivory: paper, light grounds, text on black */
+  --vb-lavender: #E8E0FF;/* Lavender: app-icon tile, quiet highlight ground */
+  --vb-purple: #9E7AFF;  /* Accent Purple: one accent per surface; 2.98:1 on ivory, so never text on light grounds */
+  --vb-grey: #D4D1CF;    /* Grey: rules, borders, dividers */
+  --vb-mid: #575759;     /* Mid: secondary text on ivory (6.8:1) */
+
+  /* Semantic roles */
+  --vb-paper: var(--vb-ivory);
+  --vb-ink: var(--vb-black);
+  --vb-ink-soft: var(--vb-mid);
+  --vb-rule: var(--vb-grey);
+  --vb-accent: var(--vb-purple);
+  --vb-accent-ground: var(--vb-lavender);
+
+  /* Type: Inter only */
+  --vb-font: "Inter", system-ui, sans-serif;
+  --vb-w-regular: 400;   /* body */
+  --vb-w-medium: 500;    /* labels, UI, small headings */
+  --vb-w-bold: 700;      /* table totals, emphasis in documents */
+  --vb-w-black: 900;     /* wordmark and display headlines only */
+  --vb-track-display: -0.034em; /* wordmark: -2.8px at 82px */
+  --vb-track-label: 0.08em;     /* small caps-free labels; sentence case */
+
+  /* Type scale (1.25, 16px base) */
+  --vb-text-xs: 0.75rem;   /* 12 */
+  --vb-text-sm: 0.875rem;  /* 14 */
+  --vb-text-md: 1rem;      /* 16 */
+  --vb-text-lg: 1.25rem;   /* 20 */
+  --vb-text-xl: 1.5625rem; /* 25 */
+  --vb-text-2xl: 1.953rem; /* 31 */
+  --vb-text-3xl: 2.441rem; /* 39 */
+  --vb-text-4xl: 3.815rem; /* 61 */
+  --vb-text-5xl: 5.96rem;  /* 95 */
+
+  /* Space (4px grid) */
+  --vb-s1: 4px; --vb-s2: 8px; --vb-s3: 12px; --vb-s4: 16px; --vb-s5: 24px;
+  --vb-s6: 32px; --vb-s7: 48px; --vb-s8: 64px; --vb-s9: 96px; --vb-s10: 128px;
+
+  /* Shape: the brand is square-cut. Radius only on tiles and buttons. */
+  --vb-radius-0: 0;
+  --vb-radius-tile: 22%;   /* app icon tile */
+  --vb-radius-btn: 999px;  /* pill buttons */
+  --vb-rule-w: 1px;
+
+  /* The bar: the underline under ".co" and the monogram.
+     Bar height = 0.207 x cap size of the wordmark (17px at 82px). */
+  --vb-bar-ratio: 0.207;
+
+  /* Motion */
+  --vb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --vb-ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --vb-dur-1: 160ms; --vb-dur-2: 320ms; --vb-dur-3: 600ms;
+}

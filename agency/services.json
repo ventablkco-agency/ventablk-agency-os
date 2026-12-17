@@ -1,0 +1,65 @@
+{
+  "$comment": "Machine-readable copy of SERVICES.md. Keep both in step. null price = not set yet; never quote it.",
+  "agency": {
+    "name": "ventablk.co",
+    "tagline": "Creative digital agency",
+    "one_line": "We design and build websites, brands and motion films that make a business easy to find and easy to trust.",
+    "currency": "INR"
+  },
+  "website_packages": [
+    {
+      "id": "essential",
+      "name": "Essential",
+      "price": 35000,
+      "recommended": false,
+      "items": ["6-page website", "Content from your information", "Your existing logo", "Basic search setup", "Google profile, 2 photos", "Training and handover"]
+    },
+    {
+      "id": "complete",
+      "name": "Complete",
+      "price": 48000,
+      "recommended": true,
+      "items": ["10 pages with team and service pages", "Content written for you", "Brand refresh", "Full search setup", "Google profile, 3 photos", "Review QR cards", "3 months Care Plan included"]
+    },
+    {
+      "id": "premium",
+      "name": "Premium",
+      "price": 65000,
+      "recommended": false,
+      "items": ["15 pages and 3 articles", "Content written for you", "Full logo redesign", "Full search setup, quarterly review", "Google profile, 3 photos and intro video", "Review QR cards", "6 months Care Plan included"]
+    }
+  ],
+  "every_package_includes": [
+    "Mobile-first design",
+    "Booking or WhatsApp buttons on every page",
+    "Privacy and disclaimer pages",
+    "Domain and hosting set up in the client's name",
+    "A second language where needed"
+  ],
+  "payment": { "stages": [["Advance, to start", 40], ["On design approval", 30], ["On launch", 30]], "full_payment_discount_percent": 5 },
+  "guarantee": "The site goes live within 30 days of receiving the client's content, or the client gets 5% off for every week we are late.",
+  "revisions": { "content_stage": 2, "design_stage": 2 },
+  "care_plan": { "price_per_month": 4000, "notice_days": 30, "content_updates_per_month": null },
+  "standalone": [
+    { "id": "brand", "name": "Brand identity", "price": null },
+    { "id": "search", "name": "Search and local discovery", "price": null },
+    { "id": "launch-film", "name": "Launch film", "price": null },
+    { "id": "reels", "name": "Social reels", "price": null },
+    { "id": "sting", "name": "Brand sting", "price": null }
+  ],
+  "add_ons": [
+    { "id": "extra-page", "name": "Extra page", "price": null },
+    { "id": "extra-language", "name": "Extra language", "price": null },
+    { "id": "extra-article", "name": "Extra article", "price": null },
+    { "id": "photo-visit", "name": "Photo visit for the Google profile", "price": null },
+    { "id": "extra-revision", "name": "Extra revision round", "price": null }
+  ],
+  "timeline_weeks": [
+    ["Week 1", "Kickoff. The client sends content and photos; we set up the domain and Google access."],
+    ["Week 2", "Content and brand: page text, team and service pages, photo visit."],
+    ["Week 3", "Design with real content. The client approves the design."],
+    ["Week 4", "Build, booking buttons, search setup, Google profile live."],
+    ["Week 5", "Testing, training, launch."]
+  ],
+  "extras_note": "Domain and hosting are billed separately at actual cost."
+}

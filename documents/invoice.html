@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><title>Invoice</title>
+<meta charset="utf-8">
+<link rel="stylesheet" href="doc.css">
+<script src="agency.js"></script>
+<script src="agency.local.js" onerror="void 0"></script>
+<script>document.write('<script src="'+(new URLSearchParams(location.search).get('data')||'clients/example/data.js')+'"><\/script>')</script>
+</head><body>
+<div class="page">
+  <header class="head"><img src="../brand/logo/wordmark-black.svg" alt="ventablk.co">
+    <div class="meta"><b id="title">Invoice</b><span data-f="invoice.no"></span><br>Issued <span data-f="invoice.date"></span><br><span data-ifnot="invoice.paid">Due <span data-f="invoice.due"></span></span></div></header>
+  <div class="stamp" data-if="invoice.paid">Paid</div>
+  <main>
+    <div class="parties">
+      <div><div class="label">Bill to</div><b data-f="client.name"></b><br><span data-f="client.contact"></span><br><span data-f="client.address"></span></div>
+      <div><div class="label">From</div><b data-f="agency.name"></b><br><span data-f="agency.legal"></span><br><span data-f="agency.email"></span><br><span data-if="agency.pan">PAN <span data-f="agency.pan"></span></span> <span data-if="agency.gstin">GSTIN <span data-f="agency.gstin"></span></span></div>
+    </div>
+    <p><span class="label">Stage</span><br><b data-f="invoice.milestone"></b> &nbsp;·&nbsp; Proposal <span data-f="proposal.no"></span></p>
+    <table id="items"><thead><tr><th>Description</th><th class="num">Amount</th></tr></thead><tbody></tbody></table>
+    <p class="small soft" id="words" style="margin-top:3mm"></p>
+    <div class="pay" data-ifnot="invoice.paid">
+      <div><h3>How to pay</h3>
+        <p style="margin:0">UPI: <b data-f="agency.upi"></b></p>
+        <p class="small soft" data-if="agency.bank" style="margin:1mm 0 0">Bank transfer: <span data-f="agency.bank"></span></p>
+        <p class="small soft" style="margin:2mm 0 0">Please add <span data-f="invoice.no"></span> to the payment note.</p></div>
+      <div class="qr" id="qr">UPI QR</div>
+    </div>
+    <div class="pay" data-if="invoice.paid" style="grid-template-columns:1fr">
+      <div><h3>Received with thanks</h3><p style="margin:0">Paid on <span data-f="invoice.paid_on"></span> by <span data-f="invoice.paid_by"></span>.</p></div>
+    </div>
+  </main>
+  <footer class="foot"><span data-f="agency.web"></span><span data-f="agency.email"></span><span data-f="agency.phone"></span><span data-f="invoice.no"></span></footer>
+</div>
+<script>
+window.render=(D)=>{
+  const I=D.invoice, tb=document.querySelector('#items tbody'); let t=0;
+  I.items.forEach(([d,a])=>{t+=a; const r=document.createElement('tr'); r.innerHTML='<td>'+d+'</td><td class="num">'+inr(a)+'</td>'; tb.append(r);});
+  const r=document.createElement('tr'); r.className='total'; r.innerHTML='<td>'+(I.paid?'Paid':'Total due')+'</td><td class="num">'+inr(t)+'</td>'; tb.append(r);
+  document.getElementById('words').textContent=words(t)+'.';
+  if(I.paid) document.getElementById('title').textContent='Receipt';
+  const q=document.getElementById('qr'); if(q && D.agency.upi_qr) q.innerHTML='<img src="'+D.agency.upi_qr+'" alt="UPI QR code">';
+};
+</script>
+<script src="fill.js"></script>
+</body></html>
